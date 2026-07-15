@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vall Ferrera · Bivac Salvatge — 31 jul – 2 ago 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#1E3A2B;
+    --pine-light:#28483470;
+    --pine-line:#3A5C46;
+    --paper:#EEEDDF;
+    --card:#F8F7EF;
+    --stone:#4B4A43;
+    --stone-soft:#7D7A6C;
+    --rust:#B85A1E;
+    --rust-soft:#B85A1E22;
+    --river:#2E6478;
+    --river-soft:#2E647822;
+    --alert:#A63B22;
+    --alert-bg:#A63B2214;
+    --ink:#211E17;
+    --line:#00000018;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* HERO */
+  .hero{
+    background:
+      radial-gradient(circle at 15% 0%, #ffffff12, transparent 45%),
+      linear-gradient(160deg, var(--pine) 0%, #16281c 100%);
+    color:var(--paper);
+    padding:52px 22px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(0deg, transparent, transparent 26px, #ffffff08 27px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    color:#E8A166;
+    margin:0 0 10px;
+  }
+  .hero h1{
+    font-size:clamp(30px, 8vw, 42px);
+    line-height:1.08;
+    margin:0 0 12px;
+    font-weight:700;
+  }
+  .hero p{
+    max-width:44ch;
+    color:#D9D6C6;
+    font-size:15.5px;
+    margin:0;
+  }
+  .hero .badges{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .badge{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    border:1px solid #ffffff33;
+    padding:5px 10px;
+    border-radius:3px;
+    color:#EFEDE2;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:var(--pine);
+    border-bottom:1px solid #00000030;
+    display:flex; overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav a{
+    flex:0 0 auto;
+    color:#D9D6C6;
+    text-decoration:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.05em;
+    padding:13px 16px;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  nav a:active, nav a:focus{
+    border-bottom:2px solid var(--rust);
+    color:#fff;
+  }
+
+  section{padding:38px 20px 44px;}
+  section.alt{background:#E4E2D1;}
+  .wrap{max-width:640px; margin:0 auto;}
+
+  .sec-head{margin-bottom:22px;}
+  .sec-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--rust);
+    font-size:13px;
+    display:block;
+    margin-bottom:4px;
+  }
+  h2.title{
+    font-size:26px;
+    margin:0;
+    color:var(--ink);
+  }
+
+  /* INTRO */
+  .lead{font-size:16.5px; margin:0 0 18px;}
+  .why-grid{
+    display:grid; grid-template-columns:1fr; gap:12px;
+    margin:20px 0 26px;
+  }
+  .why-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--river);
+    padding:14px 16px;
+    border-radius:2px;
+  }
+  .why-card b{display:block; font-size:14.5px; margin-bottom:3px;}
+  .why-card span{font-size:14px; color:var(--stone);}
+
+  .alert{
+    background:var(--alert-bg);
+    border:1px solid var(--alert);
+    border-left:4px solid var(--alert);
+    padding:14px 16px;
+    border-radius:2px;
+    margin-bottom:12px;
+  }
+  .alert b{
+    display:block;
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    font-size:14px;
+    color:var(--alert);
+    margin-bottom:5px;
+  }
+  .alert p{margin:0; font-size:14.5px; color:var(--ink);}
+
+  /* PROGRAMA - timeline */
+  .day{margin-bottom:34px;}
+  .day-head{
+    display:flex; align-items:baseline; gap:10px;
+    margin-bottom:14px;
+  }
+  .day-tag{
+    font-family:'JetBrains Mono', monospace;
+    background:var(--rust);
+    color:#fff;
+    font-size:12px;
+    padding:3px 8px;
+    border-radius:2px;
+  }
+  .day-head h3{
+    font-size:19px; margin:0; color:var(--ink);
+  }
+  .timeline{
+    position:relative;
+    padding-left:20px;
+    border-left:2px dotted var(--stone-soft);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:18px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-25px; top:4px;
+    width:9px; height:9px;
+    background:var(--river);
+    border:2px solid var(--paper);
+    border-radius:50%;
+  }
+  .tl-time{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--river);
+    font-weight:700;
+    display:block;
+    margin-bottom:2px;
+  }
+  .tl-text{font-size:14.8px;}
+  .alt-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--stone-soft);
+    margin-left:6px;
+  }
+
+  /* CHECKLISTS */
+  .cat{margin-bottom:26px;}
+  .cat-title{
+    font-size:14px;
+    color:var(--rust);
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    margin:0 0 10px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .check-item{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:6px 0;
+    font-size:15px;
+  }
+  .check-item input[type=checkbox]{
+    appearance:none; -webkit-appearance:none;
+    width:19px; height:19px; flex:0 0 19px;
+    border:1.5px solid var(--stone-soft);
+    border-radius:3px;
+    margin-top:2px;
+    background:var(--card);
+    position:relative;
+    cursor:pointer;
+  }
+  .check-item input[type=checkbox]:checked{
+    background:var(--rust);
+    border-color:var(--rust);
+  }
+  .check-item input[type=checkbox]:checked::after{
+    content:"";
+    position:absolute;
+    left:5px; top:1px;
+    width:5px; height:10px;
+    border:solid white;
+    border-width:0 2px 2px 0;
+    transform:rotate(40deg);
+  }
+  .check-item label{color:var(--ink);}
+  .note{
+    font-size:13.5px; color:var(--stone-soft); margin-top:2px;
+  }
+
+  .shop-tag{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    padding:1px 6px;
+    border-radius:2px;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+  .tag-bcn{background:var(--river-soft); color:var(--river);}
+  .tag-valle{background:var(--rust-soft); color:var(--rust);}
+
+  .legend{
+    display:flex; gap:14px; flex-wrap:wrap;
+    font-size:12.5px; color:var(--stone);
+    margin-bottom:18px;
+  }
+  .legend span{display:flex; align-items:center; gap:5px;}
+  .dot{width:9px; height:9px; border-radius:2px; display:inline-block;}
+
+  footer{
+    padding:28px 20px 50px;
+    text-align:center;
+    color:var(--stone-soft);
+    font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">VALL FERRERA · PARC NATURAL DE L'ALT PIRINEU</p>
+  <h1>Bivac Salvatge<br>en Hamaca</h1>
+  <p>Plan de referencia del finde — ruta, pesca y bivac lejos de todo, por encima de los 2000&nbsp;m.</p>
+  <div class="badges">
+    <span class="badge">VIE 31 JUL → DOM 2 AGO 2026</span>
+    <span class="badge">2 personas</span>
+    <span class="badge">Àreu, Pallars Sobirà</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#intro">Introducción</a>
+  <a href="#programa">Programa</a>
+  <a href="#prep">Preparativos</a>
+  <a href="#equipo">Equipo</a>
+  <a href="#compra">Compra</a>
+</nav>
+
+<section id="intro">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">00 — CONTEXTO</span>
+      <h2 class="title">Introducción</h2>
+    </div>
+    <p class="lead">Tres días para desconectar de verdad: senderismo fuera de sendero, bivac en hamaca por encima de los 2000&nbsp;m y pesca de trucha en los torrentes de cabecera de la Vall Ferrera (Parc Natural de l'Alt Pirineu, Pallars Sobirà). Sin refugios, sin ruta señalizada más allá de cierto punto — la idea es estar realmente solos.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <b>Por qué esta zona</b>
+        <span>La altitud nos saca del calor que sufre Cataluña estos días, el bivac libre está permitido legalmente por encima de los 2000&nbsp;m (una noche por ubicación, de la puesta a la salida del sol), y los torrentes de cabecera tienen buena población de trucha fario salvaje.</span>
+      </div>
+      <div class="why-card">
+        <b>La ruta en corto</b>
+        <span>Àreu (1235&nbsp;m) → Pla de la Selva / Refugi de Vallferrera (1770&nbsp;m) → se abandona el sendero clásico del Pica d'Estats → circo de Sotllo / Baborte, por encima de 2000&nbsp;m.</span>
+      </div>
+    </div>
+
+    <div class="alert">
+      <b>⚠ Riesgo de incendio activo</b>
+      <p>Cataluña está en alerta máxima por ola de calor e incendios (nivel 4 del Pla Alfa en 72 municipios, nivel 3 en 187 más). Hay que comprobar el estado de las restricciones de acceso a espacios naturales justo antes de salir, y el uso del hornillo puede estar limitado esos días.</p>
+    </div>
+    <div class="alert">
+      <b>⚠ Fin de semana de tráfico denso</b>
+      <p>Coincide con la Operación Especial del 1 de agosto de la DGT: salida intensa el viernes por la tarde, sábado denso de 8h a 15h, y domingo muy denso de 17h a 24h en el retorno hacia las ciudades. Por eso salimos muy temprano el viernes y volvemos a Barcelona antes de las 15h del domingo.</p>
+    </div>
+    <div class="alert">
+      <b>⚠ El hamaca necesita árboles</b>
+      <p>Por encima de 2000&nbsp;m ya se sale del bosque en buena parte de la zona. Hay que localizar de antemano (mapa/satélite) un último grupo de pinos entre 2000-2300&nbsp;m en el sector de Sotllo/Baborte, y llevar un plan B ligero por si el sitio elegido está pelado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="programa" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01 — CRONOGRAMA</span>
+      <h2 class="title">Programa detallado</h2>
+    </div>
+
+    <div class="day">
+      <div class="day-head">
+        <span class="day-tag">DÍA 1</span>
+        <h3>Viernes 31/07 — Ruta y subida</h3>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-time">05:30</span><span class="tl-text">Salida de Barcelona.</span></div>
+        <div class="tl-item"><span class="tl-time">05:30–08:45</span><span class="tl-text">Carretera hacia Àreu (~235 km, ~3h15 vía túneles del Cadí → N-260 → C-13 → L-504).</span></div>
+        <div class="tl-item"><span class="tl-time">08:45–09:15</span><span class="tl-text">Parada en Llavorsí o Alins: licencia de pesca + permiso local (acotado) + última compra de producto fresco.</span></div>
+        <div class="tl-item"><span class="tl-time">09:30</span><span class="tl-text">Llegada a Àreu <span class="alt-tag">1235 m</span>, aparcamiento, preparar mochilas.</span></div>
+        <div class="tl-item"><span class="tl-time">10:00</span><span class="tl-text">Salida a pie.</span></div>
+        <div class="tl-item"><span class="tl-time">12:00–12:30</span><span class="tl-text">Parada para comer hacia Pla de la Selva / Refugi de Vallferrera <span class="alt-tag">1770 m</span>.</span></div>
+        <div class="tl-item"><span class="tl-time">13:00</span><span class="tl-text">Se abandona el sendero clásico del Pica d'Estats, dirección circo de Sotllo o Baborte.</span></div>
+        <div class="tl-item"><span class="tl-time">15:30–16:00</span><span class="tl-text">Llegada a zona <span class="alt-tag">&gt;2000 m</span>, búsqueda de un sitio junto al agua con árboles.</span></div>
+        <div class="tl-item"><span class="tl-time">16:00–19:30</span><span class="tl-text">Primera sesión de pesca (mejor franja: media tarde).</span></div>
+        <div class="tl-item"><span class="tl-time">~21:15</span><span class="tl-text">Puesta de sol → se monta el hamaca/tarp. Cena, dormir.</span></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">
+        <span class="day-tag">DÍA 2</span>
+        <h3>Sábado 01/08 — Día completo</h3>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-time">06:00</span><span class="tl-text">Levantarse al amanecer — mejor momento para pescar.</span></div>
+        <div class="tl-item"><span class="tl-time">06:00–09:00</span><span class="tl-text">Sesión de pesca matinal.</span></div>
+        <div class="tl-item"><span class="tl-time">09:00–10:00</span><span class="tl-text">Desayuno.</span></div>
+        <div class="tl-item"><span class="tl-time">10:00–12:00</span><span class="tl-text">Exploración más lejos (otro valle, otro torrente), pesca complementaria.</span></div>
+        <div class="tl-item"><span class="tl-time">12:00–16:00</span><span class="tl-text">Descanso a la sombra en las horas de más calor — hidratación, baño si hay poza.</span></div>
+        <div class="tl-item"><span class="tl-time">16:00–20:00</span><span class="tl-text">Segunda sesión de pesca; posible cambio de campamento (permitido: una noche por ubicación).</span></div>
+        <div class="tl-item"><span class="tl-time">~21:15</span><span class="tl-text">Puesta de sol, se monta el hamaca, noche.</span></div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-head">
+        <span class="day-tag">DÍA 3</span>
+        <h3>Domingo 02/08 — Bajada</h3>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-time">06:00</span><span class="tl-text">Levantarse, última pesca rápida si apetece.</span></div>
+        <div class="tl-item"><span class="tl-time">06:30–07:00</span><span class="tl-text">Desmontar el campamento (norma: se retira al amanecer), desayuno.</span></div>
+        <div class="tl-item"><span class="tl-time">07:00</span><span class="tl-text">Salida bajada.</span></div>
+        <div class="tl-item"><span class="tl-time">09:30–10:00</span><span class="tl-text">Vuelta a Àreu, coche.</span></div>
+        <div class="tl-item"><span class="tl-time">10:00–11:00</span><span class="tl-text">Parada en el pueblo (ducha, restaurante local — comida caliente, casi seguro con trucha en la carta).</span></div>
+        <div class="tl-item"><span class="tl-time">11:00</span><span class="tl-text">Salida hacia Barcelona — antes del pico de retorno DGT (17h–24h).</span></div>
+        <div class="tl-item"><span class="tl-time">~14:15</span><span class="tl-text">Llegada a Barcelona, con margen.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prep">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02 — ANTES DE SALIR</span>
+      <h2 class="title">Preparativos previos</h2>
+    </div>
+    <div class="cat">
+      <div class="check-item"><input type="checkbox" id="p1"><label for="p1">Comprobar el nivel del Pla Alfa / restricciones de acceso a espacios naturales (Agents Rurals), lo más cerca posible de la fecha de salida</label></div>
+      <div class="check-item"><input type="checkbox" id="p2"><label for="p2">Comprobar la previsión meteorológica a J-1/J-2</label></div>
+      <div class="check-item"><input type="checkbox" id="p3"><label for="p3">Tramitar la licencia de pesca recreativa de superficie (R6 de 2 días o R0 de 15 días) en tramits.gencat.cat — requiere identificación digital, no dejarlo para el último momento</label></div>
+      <div class="check-item"><input type="checkbox" id="p4"><label for="p4">Descargar los mapas offline (app ICGC/IGN o GPS) antes de perder cobertura</label></div>
+      <div class="check-item"><input type="checkbox" id="p5"><label for="p5">Dejar el itinerario exacto y la hora de vuelta prevista a alguien de confianza</label></div>
+      <div class="check-item"><input type="checkbox" id="p6"><label for="p6">Confirmar que el uso del hornillo no está restringido esos días por riesgo de incendio</label></div>
+      <div class="check-item"><input type="checkbox" id="p7"><label for="p7">Depósito de gasolina lleno antes de salir del valle principal (poca oferta de gasolineras a partir de Llavorsí)</label></div>
+      <div class="check-item"><input type="checkbox" id="p8"><label for="p8">Repasar los horarios de la Operación DGT del 1 de agosto para no coincidir con las peores franjas</label></div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03 — MATERIAL</span>
+      <h2 class="title">Checklist de equipo</h2>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Sistema de dormir (hamaca)</p>
+      <div class="check-item"><input type="checkbox" id="e1"><label for="e1">Hamaca con mosquitera integrada</label></div>
+      <div class="check-item"><input type="checkbox" id="e2"><label for="e2">Tarp (lona) mínimo 3×3 m, con vientos y 4-6 piquetas</label></div>
+      <div class="check-item"><input type="checkbox" id="e3"><label for="e3">Cinchas anchas para árbol (tree straps) — nunca cuerda fina, daña la corteza</label></div>
+      <div class="check-item"><input type="checkbox" id="e4"><label for="e4">Mosquetones de suspensión</label></div>
+      <div class="check-item"><input type="checkbox" id="e5"><label for="e5">Underquilt (aislante inferior) — imprescindible, no opcional</label></div>
+      <div class="check-item"><input type="checkbox" id="e6"><label for="e6">Top quilt o saco de dormir confort ~0-5°C</label></div>
+      <div class="check-item"><input type="checkbox" id="e7"><label for="e7">Gorro de dormir</label></div>
+      <div class="check-item"><input type="checkbox" id="e8"><label for="e8">Plan B ligero por si no hay árboles: esterilla de espuma + tarp o bivy pequeño</label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Mochila y transporte</p>
+      <div class="check-item"><input type="checkbox" id="e9"><label for="e9">Mochila 55-65 L + funda de lluvia</label></div>
+      <div class="check-item"><input type="checkbox" id="e10"><label for="e10">Sacos estancos ligeros (saco de dormir, ropa seca, electrónica)</label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Cocina y agua</p>
+      <div class="check-item"><input type="checkbox" id="e11"><label for="e11">Hornillo de gas compacto + cartucho <span class="note">— comprobar restricción de uso por riesgo de incendio</span></label></div>
+      <div class="check-item"><input type="checkbox" id="e12"><label for="e12">Cazo/sartén ligero (para pasta y para cocinar la trucha)</label></div>
+      <div class="check-item"><input type="checkbox" id="e13"><label for="e13">Cubiertos + multiherramienta/navaja</label></div>
+      <div class="check-item"><input type="checkbox" id="e14"><label for="e14">Filtro de agua (pajita o bomba) + pastillas potabilizadoras de reserva</label></div>
+      <div class="check-item"><input type="checkbox" id="e15"><label for="e15">2-3 L de capacidad en botellas/bolsas de agua por persona</label></div>
+      <div class="check-item"><input type="checkbox" id="e16"><label for="e16">Bolsa estanca para colgar la comida (zorros/roedores)</label></div>
+      <div class="check-item"><input type="checkbox" id="e17"><label for="e17">Papel de aluminio para cocinar el pescado</label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Navegación y seguridad</p>
+      <div class="check-item"><input type="checkbox" id="e18"><label for="e18">Mapa topográfico en papel de la zona (ICGC/IGN 1:25.000) + brújula</label></div>
+      <div class="check-item"><input type="checkbox" id="e19"><label for="e19">GPS o móvil con mapas offline descargados + batería externa + cable</label></div>
+      <div class="check-item"><input type="checkbox" id="e20"><label for="e20">Frontal + pilas/batería de repuesto</label></div>
+      <div class="check-item"><input type="checkbox" id="e21"><label for="e21">Botiquín: tiritas, desinfectante, antiinflamatorio, sacagarrapatas, antihistamínico, manta térmica, venda elástica</label></div>
+      <div class="check-item"><input type="checkbox" id="e22"><label for="e22">Silbato</label></div>
+      <div class="check-item"><input type="checkbox" id="e23"><label for="e23">Móvil cargado, 112 anotado, itinerario dejado a un contacto</label></div>
+      <div class="check-item"><input type="checkbox" id="e24"><label for="e24">Crema solar SPF 50, gafas de sol categoría 3-4, gorra/sombrero</label></div>
+      <div class="check-item"><input type="checkbox" id="e25"><label for="e25">Mechero estanco <span class="note">— uso limitado, sin fuego abierto por riesgo de incendio</span></label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Ropa</p>
+      <div class="check-item"><input type="checkbox" id="e26"><label for="e26">Ropa de trekking transpirable</label></div>
+      <div class="check-item"><input type="checkbox" id="e27"><label for="e27">Forro polar o plumífero ligero para la noche</label></div>
+      <div class="check-item"><input type="checkbox" id="e28"><label for="e28">Chaqueta impermeable/cortavientos (tormentas de tarde frecuentes en verano)</label></div>
+      <div class="check-item"><input type="checkbox" id="e29"><label for="e29">Gorro ligero + guantes finos</label></div>
+      <div class="check-item"><input type="checkbox" id="e30"><label for="e30">Calcetines de repuesto, botas de trekking ya rodadas</label></div>
+      <div class="check-item"><input type="checkbox" id="e31"><label for="e31">Sandalias/calzado ligero para el campamento y vadeos</label></div>
+      <div class="check-item"><input type="checkbox" id="e32"><label for="e32">Bañador</label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Pesca</p>
+      <div class="check-item"><input type="checkbox" id="e33"><label for="e33">Caña telescópica corta (1,80-2,10 m) + carrete pequeño ya montado con hilo</label></div>
+      <div class="check-item"><input type="checkbox" id="e34"><label for="e34">4-5 cucharillas con anzuelo simple sin arponet</label></div>
+      <div class="check-item"><input type="checkbox" id="e35"><label for="e35">Salabre (obligatorio)</label></div>
+      <div class="check-item"><input type="checkbox" id="e36"><label for="e36">Caja pequeña: emerillones, anzuelos de repuesto, plomos de tungsteno (nada de plomo normal, prohibido)</label></div>
+      <div class="check-item"><input type="checkbox" id="e37"><label for="e37">Alicate plano</label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Varios</p>
+      <div class="check-item"><input type="checkbox" id="e38"><label for="e38">Bolsas para bajar toda la basura (incluido el sedal de pesca)</label></div>
+      <div class="check-item"><input type="checkbox" id="e39"><label for="e39">Papel higiénico biodegradable + pala pequeña</label></div>
+      <div class="check-item"><input type="checkbox" id="e40"><label for="e40">Repelente de mosquitos/tábanos</label></div>
+      <div class="check-item"><input type="checkbox" id="e41"><label for="e41">Bastones de trekking</label></div>
+      <div class="check-item"><input type="checkbox" id="e42"><label for="e42">Jabón biodegradable / gel hidroalcohólico</label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Papeles y coche</p>
+      <div class="check-item"><input type="checkbox" id="e43"><label for="e43">Licencia de pesca + permiso local (foto/impresión, sin cobertura allí arriba)</label></div>
+      <div class="check-item"><input type="checkbox" id="e44"><label for="e44">DNI, algo de efectivo (pueblos pequeños)</label></div>
+      <div class="check-item"><input type="checkbox" id="e45"><label for="e45">Chaleco reflectante + baliza V-16 conectada (obligatoria este verano) + triángulo</label></div>
+    </div>
+  </div>
+</section>
+
+<section id="compra">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04 — LISTA DE LA COMPRA</span>
+      <h2 class="title">Checklist de la compra</h2>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot" style="background:var(--river-soft); border:1px solid var(--river);"></span> comprar en Barcelona</span>
+      <span><span class="dot" style="background:var(--rust-soft); border:1px solid var(--rust);"></span> comprar en Alins/Llavorsí (fresco)</span>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Desayunos (x2: sábado, domingo)</p>
+      <div class="check-item"><input type="checkbox" id="c1"><label for="c1">Café soluble en sobres<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c2"><label for="c2">Té en bolsitas<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c3"><label for="c3">Azúcar en sobres<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c4"><label for="c4">Leche en polvo<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c5"><label for="c5">Pan de molde larga duración o brioches individuales<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c6"><label for="c6">Chocolate negro en tableta (o Nutella en monodosis)<span class="shop-tag tag-bcn">BCN</span></label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Comidas (x2: viernes en ruta, sábado)</p>
+      <div class="check-item"><input type="checkbox" id="c7"><label for="c7">Pan integral<span class="shop-tag tag-valle">Valle</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c8"><label for="c8">Queso tipo tomma/manchego<span class="shop-tag tag-valle">Valle</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c9"><label for="c9">Embutido curado (fuet, chorizo)<span class="shop-tag tag-valle">Valle</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c10"><label for="c10">Latas de atún/sardinas (formato pequeño)<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c11"><label for="c11">2-3 Yatekomo<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c12"><label for="c12">Tomates secos, aceitunas sin hueso (sobre)<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c13"><label for="c13">Frutos secos de complemento<span class="shop-tag tag-bcn">BCN</span></label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Cenas (x2: viernes, sábado noche)</p>
+      <div class="check-item"><input type="checkbox" id="c14"><label for="c14">Pasta de cocción rápida (3-4 min) — 1 paquete ~250 g por noche<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c15"><label for="c15">Salsa deshidratada (boloñesa/carbonara) o pastilla de caldo<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c16"><label for="c16">Sémola/cuscús instantáneo como alternativa o complemento<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c17"><label for="c17">Parmesano rallado en sobre o queso gouda en porciones<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c18"><label for="c18">Lata de atún extra para mezclar si no hay trucha esa noche<span class="shop-tag tag-bcn">BCN</span></label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Kit para cocinar la trucha</p>
+      <div class="check-item"><input type="checkbox" id="c19"><label for="c19">Papel de aluminio<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c20"><label for="c20">Aceite de oliva formato viaje<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c21"><label for="c21">Sal y pimienta en sobre dosificador<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c22"><label for="c22">Un limón<span class="shop-tag tag-valle">Valle</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c23"><label for="c23">Ajo en polvo o hierbas provenzales secas<span class="shop-tag tag-bcn">BCN</span></label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Snacks</p>
+      <div class="check-item"><input type="checkbox" id="c24"><label for="c24">Barritas energéticas o de cereales (2-3/día/persona)<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c25"><label for="c25">Frutos secos (dátiles, orejones, higos)<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c26"><label for="c26">Frutos de cáscara (almendras, anacardos)<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c27"><label for="c27">Chocolate negro en onzas, extra para la ruta<span class="shop-tag tag-bcn">BCN</span></label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Bebidas</p>
+      <div class="check-item"><input type="checkbox" id="c28"><label for="c28">Sobres o pastillas de electrolitos<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c29"><label for="c29">Petaca opcional para un digestivo nocturno<span class="shop-tag tag-bcn">BCN</span></label></div>
+    </div>
+
+    <div class="cat">
+      <p class="cat-title">Condimentos y varios</p>
+      <div class="check-item"><input type="checkbox" id="c30"><label for="c30">Sal (sobre extra, aparte del kit de pescado)<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c31"><label for="c31">Bolsas de congelación con cierre (organizar comida y bajar basura)<span class="shop-tag tag-bcn">BCN</span></label></div>
+      <div class="check-item"><input type="checkbox" id="c32"><label for="c32">Papel de cocina compacto<span class="shop-tag tag-bcn">BCN</span></label></div>
+    </div>
+
+    <div class="alert" style="border-color:var(--river); background:var(--river-soft);">
+      <b style="color:var(--river);">Nota</b>
+      <p>La comida del domingo mediodía no hace falta comprarla — se come caliente en el pueblo al bajar. Peso de referencia: ~550-650 g de comida seca por persona y día.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Vall Ferrera · Bivac Salvatge — plan de referencia generado para el finde del 31/07–02/08/2026.
+</footer>
+
+</body>
+</html>
